@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NELI'S RESTAURANT | Gold & Black Elegance</title>
+  <!-- Google Fonts: elegant serif for headings, clean sans for body -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (Free CDN for icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a; /* deep black base */
+      font-family: 'Inter', sans-serif;
+      color: #e0e0e0;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* bright gold palette: primary gold #F5B041, secondary gold #E6A017, accents #FFD966 */
+    :root {
+      --gold-bright: #F5B041;
+      --gold-dark: #D4921E;
+      --gold-glow: #FFC857;
+      --black-velvet: #050505;
+      --black-rich: #111111;
+      --black-card: #18181a;
+      --gray-mid: #2a2a2a;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-bright);
+      border-radius: 10px;
+    }
+
+    h1, h2, h3, .logo, .nav-links a, .hero-title, .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ===== HEADER & NAVIGATION ===== */
+    header {
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(245, 176, 65, 0.3);
+      padding: 18px 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, #FFD966 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(245,176,65,0.2);
+    }
+    .logo span {
+      color: var(--gold-bright);
+      background: none;
+      -webkit-background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #f0f0f0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-bright);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-bright);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(107deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.7) 100%), 
+                  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format') center/cover no-repeat;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-bright);
+    }
+    .hero-content {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-size: 4.8rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      letter-spacing: 2px;
+    }
+    .hero-title span {
+      color: var(--gold-bright);
+      text-shadow: 0 0 12px rgba(245,176,65,0.6);
+    }
+    .hero-sub {
+      font-size: 1.3rem;
+      margin: 20px 0 32px;
+      color: #ddd;
+      font-weight: 400;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold-bright);
+      color: #0a0a0a;
+      padding: 14px 38px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 6px 14px rgba(245,176,65,0.3);
+    }
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(245,176,65,0.4);
+      color: #000;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--gold-bright);
+      color: var(--gold-bright);
+      margin-left: 16px;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--gold-bright);
+      color: #000;
+      border-color: var(--gold-bright);
+    }
+
+    /* section general */
+    section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 2.7rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--gold-bright);
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-bright), #f5cb7e);
+      margin: 12px auto 0;
+      border-radius: 3px;
+    }
+    .section-sub {
+      text-align: center;
+      color: #b0b0b0;
+      margin-bottom: 56px;
+      font-size: 1.1rem;
+    }
+
+    /* menu cards grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 36px;
+      margin-top: 20px;
+    }
+    .menu-card {
+      background: var(--black-card);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.3s;
+      border: 1px solid #2c2c2c;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 25px 35px -10px rgba(245,176,65,0.2);
+    }
+    .card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 2px solid var(--gold-bright);
+    }
+    .card-content {
+      padding: 28px 22px;
+    }
+    .card-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      color: #bcbcbc;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .price {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--gold-bright);
+      margin-top: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* about / ambiance section */
+    .about-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+      background: #0c0c0c;
+      border-radius: 48px;
+      padding: 48px 40px;
+      border: 1px solid rgba(245,176,65,0.3);
+    }
+    .about-text {
+      flex: 1.2;
+    }
+    .about-text h3 {
+      font-size: 2.2rem;
+      color: var(--gold-bright);
+      margin-bottom: 20px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .about-text p {
+      margin-bottom: 18px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #cfcfcf;
+    }
+    .about-img {
+      flex: 1;
+      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format') center/cover no-repeat;
+      min-height: 320px;
+      border-radius: 32px;
+      border: 1px solid var(--gold-bright);
+    }
+
+    /* gallery mini */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .gallery-item {
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px;
+      transition: 0.3s;
+      border: 2px solid transparent;
+    }
+    .gallery-item:hover {
+      border-color: var(--gold-bright);
+      transform: scale(1.02);
+    }
+
+    /* testimonials */
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .testimonial-card {
+      background: #121212;
+      padding: 32px 28px;
+      border-radius: 32px;
+      flex: 1;
+      min-width: 260px;
+      border-left: 6px solid var(--gold-bright);
+      transition: 0.2s;
+    }
+    .testimonial-card i {
+      color: var(--gold-bright);
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin: 15px 0;
+      color: #ddd;
+    }
+    .customer-name {
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-top: 10px;
+    }
+
+    /* footer / contact */
+    .footer {
+      background: #030303;
+      padding: 60px 0 30px;
+      border-top: 2px solid var(--gold-bright);
+      margin-top: 40px;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-col h4 {
+      color: var(--gold-bright);
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .footer-col p, .footer-col a {
+      color: #bebebe;
+      text-decoration: none;
+      line-height: 1.8;
+      display: block;
+      margin-bottom: 8px;
+      transition: 0.2s;
+    }
+    .footer-col a:hover {
+      color: var(--gold-bright);
+    }
+    .social-icons a {
+      display: inline-block;
+      margin-right: 18px;
+      font-size: 1.8rem;
+      color: #ccc;
+    }
+    .social-icons a:hover {
+      color: var(--gold-bright);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid #222;
+      font-size: 0.85rem;
+      color: #888;
+    }
+    @media (max-width: 800px) {
+      .hero-title { font-size: 3rem; }
+      .navbar { flex-direction: column; }
+      .nav-links { gap: 24px; flex-wrap: wrap; justify-content: center; }
+      .section-title { font-size: 2rem; }
+      .about-wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">NELI'S <span style="color: var(--gold-bright);">RESTAURANT</span></div>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">Story</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Reserve</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Home section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <h1 class="hero-title">Where <span>Gold Meets</span> Flavor</h1>
+        <p class="hero-sub">Experience culinary artistry with a luxurious glow. Fine dining, signature cocktails, and an ambiance wrapped in elegance.</p>
+        <div>
+          <a href="#menu" class="btn-gold">Explore Menu <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn-gold btn-outline">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Menu Section -->
+    <section id="menu">
+      <div class="container">
+        <h2 class="section-title">Signature Selections</h2>
+        <p class="section-sub">Inspired by tradition, crafted with gold-leaf excellence</p>
+        <div class="menu-grid">
+          <div class="menu-card">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=2080&auto=format');"></div>
+            <div class="card-content">
+              <h3 class="card-title">Gold Ribeye Steak</h3>
+              <p class="card-desc">Aged USDA Prime ribeye, brushed with black truffle butter, gold flakes & rosemary salt.</p>
+              <div class="price">$58</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2281&auto=format');"></div>
+            <div class="card-content">
+              <h3 class="card-title">Black & Gold Lobster</h3>
+              <p class="card-desc">Charcoal-grilled Atlantic lobster, gold citrus beurre blanc, caviar dust.</p>
+              <div class="price">$74</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=2065&auto=format');"></div>
+            <div class="card-content">
+              <h3 class="card-title">Midnight Truffle Pasta</h3>
+              <p class="card-desc">Handmade squid ink tagliatelle, black winter truffles, parmesan cream & edible gold.</p>
+              <div class="price">$46</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Chef's Story -->
+    <section id="about">
+      <div class="container">
+        <div class="about-wrap">
+          <div class="about-text">
+            <h3>✦ The Golden Legacy ✦</h3>
+            <p>NELI'S RESTAURANT was born from a passion for bold elegance and timeless taste. Founded by Chef Neli V., our kitchen fuses international techniques with an opulent black-and-gold philosophy — where every dish tells a story of fire, finesse, and precious ingredients.</p>
+            <p>We believe dining is theatre. Our interior radiates warmth through dark woods, golden chandeliers, and candlelit tables, creating an intimate sanctuary for food lovers.</p>
+            <p><strong style="color: var(--gold-bright);">"Luxury is personal. At Neli's, we serve it with heart."</strong> — Chef Neli</p>
+            <a href="#contact" class="btn-gold" style="margin-top: 20px; display: inline-block;">Reserve Experience</a>
+          </div>
+          <div class="about-img"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery highlights (Bright Gold & Black theme) -->
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title">Gilded Moments</h2>
+        <p class="section-sub">Visual symphony of dark elegance & golden accents</p>
+        <div class="gallery-grid">
+          <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format');"></div>
+          <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format');"></div>
+          <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format');"></div>
+          <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=2070&auto=format');"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section style="background: #0a0a0a;">
+      <div class="container">
+        <h2 class="section-title">Guest Whispers</h2>
+        <p class="section-sub">What they say about the gold standard</p>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">"An unforgettable evening! The black & gold aesthetic is breathtaking, and the steak was absolutely divine. Service shines like gold."</p>
+            <p class="customer-name">— Isabella R.</p>
+          </div>
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">"Neli’s exceeded all expectations. The truffle pasta and the gold leaf dessert are pure art. Will return for the romantic ambiance."</p>
+            <p class="customer-name">— Marcus Chen</p>
+          </div>
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">"The perfect balance of luxury and comfort. Cocktails with gold shimmer, incredible service — my new favorite spot."</p>
+            <p class="customer-name">— Samira K.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Reservation Section -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Reserve Your Golden Hour</h2>
+        <p class="section-sub">Join us for an opulent dining affair or private celebration</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 48px; background: #121212; border-radius: 48px; padding: 48px 40px; border: 1px solid #2a2a2a;">
+          <div style="flex: 1.2;">
+            <h3 style="color: var(--gold-bright); font-size: 1.8rem; margin-bottom: 20px;">Contact & Hours</h3>
+            <p><i class="fas fa-map-marker-alt" style="color: var(--gold-bright); width: 28px;"></i> 88 Golden Avenue, Manhattan, NY 10001</p>
+            <p><i class="fas fa-phone-alt" style="color: var(--gold-bright);"></i> +1 (212) 555- GOLD (4653)</p>
+            <p><i class="fas fa-envelope" style="color: var(--gold-bright);"></i> reservations@nelisrestaurant.com</p>
+            <p><i class="fas fa-clock" style="color: var(--gold-bright);"></i> Tue–Sun: 5PM – 12AM | Mon: Closed</p>
+            <div style="margin: 32px 0 20px;">
+              <h4 style="color: #fff; margin-bottom: 12px;">Follow the gold</h4>
+              <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-tripadvisor"></i></a>
+              </div>
+            </div>
+          </div>
+          <div style="flex: 1;">
+            <form action="#" method="post" style="display: flex; flex-direction: column; gap: 18px;">
+              <input type="text" placeholder="Your Name" style="background: #1e1e1e; border: 1px solid #333; padding: 14px 20px; border-radius: 50px; color: #fff; outline: none; transition: 0.2s;" required>
+              <input type="email" placeholder="Email Address" style="background: #1e1e1e; border: 1px solid #333; padding: 14px 20px; border-radius: 50px; color: #fff;" required>
+              <input type="text" placeholder="Phone Number" style="background: #1e1e1e; border: 1px solid #333; padding: 14px 20px; border-radius: 50px; color: #fff;">
+              <select style="background: #1e1e1e; border: 1px solid #333; padding: 14px 20px; border-radius: 50px; color: #ddd;">
+                <option>Number of Guests (2-8)</option>
+                <option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Private event</option>
+              </select>
+              <button type="submit" class="btn-gold" style="border: none; padding: 14px;">Request a Table <i class="fas fa-calendar-alt"></i></button>
+              <p style="font-size: 0.8rem; color: #aaa;">*We’ll confirm within 2 hours, golden service guaranteed</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>NELI'S RESTAURANT</h4>
+          <p>Where every meal shines with black & gold elegance.</p>
+          <p>© 2025 — Culinary artistry elevated.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#about">Our Story</a>
+          <a href="#contact">Reservations</a>
+        </div>
+        <div class="footer-col">
+          <h4>News & Gold Letters</h4>
+          <p>Subscribe for exclusive offers</p>
+          <div style="display: flex; gap: 8px; margin-top: 12px;">
+            <input type="email" placeholder="Your email" style="background: #1c1c1c; border: 1px solid var(--gold-bright); padding: 10px 14px; border-radius: 40px; flex: 1;">
+            <button style="background: var(--gold-bright); border: none; padding: 0 16px; border-radius: 40px; font-weight: bold; cursor: pointer;">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <i class="fas fa-crown" style="color: var(--gold-bright);"></i> The Golden Standard — Black & Gold Luxury Dining
+      </div>
+    </div>
+  </footer>
+
+  <!-- tiny smooth scroll behavior and active link highlight -->
+  <script>
+    (function() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      function setActiveLink() {
+        let current = '';
+        const scrollPos = window.scrollY + 150;
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          const href = link.getAttribute('href').substring(1);
+          if (href === current) {
+            link.classList.add('active');
+          }
+        });
+      }
+      window.addEventListener('scroll', setActiveLink);
+      setActiveLink();
+
+      // smooth anchor scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if(targetId === "#" || targetId === "") return;
+          const targetEl = document.querySelector(targetId);
+          if(targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
